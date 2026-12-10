@@ -24,6 +24,8 @@ return static function (Slim\App $app): void {
     $app->get('/oauth/{type}', App\Controllers\OAuthController::class . ':index');
     // Universal subscription (subtype optional — auto-detect from User-Agent)
     $app->get('/sub/{token}[/{subtype}]', App\Controllers\SubController::class . ':index');
+    // One-click XrayR install script for a node (auth via node's own communication key, see ?token=)
+    $app->get('/deploy/node/{id:[0-9]+}/install.sh', App\Controllers\DeployController::class . ':installScript');
     // User
     $app->group('/user', static function (RouteCollectorProxy $group): void {
         $group->get('', App\Controllers\UserController::class . ':index');

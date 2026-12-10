@@ -228,6 +228,36 @@
                                     Khóa giao tiếp dùng để xác thực NodeAPI, nhấn Đặt lại nếu cần thay đổi
                                 </label>
                             </div>
+                            {if $node->sort === 0 || $node->sort === 1 || $node->sort === 11 || $node->sort === 12 || $node->sort === 14}
+                                <div class="form-group mb-3 row">
+                                    <label class="form-label col-3 col-form-label">Cài đặt 1 chạm (XrayR)</label>
+                                    <div class="col">
+                                        <textarea id="install-command" class="form-control" rows="2" readonly>curl -sSL "{$config['baseUrl']}/deploy/node/{$node->id}/install.sh?token={$node->password}" | sudo bash</textarea>
+                                    </div>
+                                    <div class="row my-3">
+                                        <div class="col">
+                                            <button id="copy-install-command" class="copy btn btn-primary"
+                                                    data-clipboard-target="#install-command">
+                                                Sao chép lệnh
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <label class="form-label col-form-label">
+                                        Dán lệnh trên vào SSH của VPS máy chủ này (chạy với quyền root) để tự động cài XrayR +
+                                        cấu hình kết nối về panel. Lệnh dùng chung khóa giao tiếp ở trên — nhấn "Đặt lại" phía
+                                        trên nếu nghi ngờ lệnh đã bị lộ.
+                                    </label>
+                                </div>
+                            {else}
+                                <div class="form-group mb-3 row">
+                                    <label class="form-label col-3 col-form-label">Cài đặt 1 chạm</label>
+                                    <div class="col">
+                                        <span class="text-secondary">
+                                            Giao thức này chưa hỗ trợ cài 1 chạm qua XrayR, cần cài thủ công.
+                                        </span>
+                                    </div>
+                                </div>
+                            {/if}
                         </div>
                     </div>
                 </div>
