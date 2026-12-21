@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Services\Subscribe;
 
+use App\Utils\Tools;
 use function is_array;
 use function is_bool;
 use function is_numeric;
@@ -327,5 +328,27 @@ final class NodeConfig
         }
 
         return $query;
+    }
+
+    /**
+     * SS2022 method + per-user password for sort=1 nodes (shared by the SS/
+     * SIP002/Shadowrocket share-link builders so the derivation lives in one
+     * place). Returns null when the server-side key generation fails.
+     *
+     * @return array{method: string, password: string}|null
+     */
+    public static function ss2022(array $config, string $userPasswd): ?array
+    {
+        $method = (string) ($config['method'] ?? '2022-blake3-aes-128-gcm');
+        $user_pk = Tools::genSs2022UserPk($userPasswd, $method);
+
+        if ($user_pk === false) {
+            return null;
+        }
+
+        $server_key = (string) ($config['server_key'] ?? '');
+        $password = $server_key === '' ? $user_pk : $server_key . ':' . $user_pk;
+
+        return ['method' => $method, 'password' => $password];
     }
 }
