@@ -534,10 +534,14 @@
     {literal}
     function detectOS() {
         const userAgent = navigator.userAgent;
-        if (userAgent.indexOf("Win") !== -1) return "Windows";
-        if (userAgent.indexOf("Mac") !== -1) return "macOS";
-        if (userAgent.indexOf("Android") !== -1) return "Android";
+        // iPhone/iPad UA strings contain "like Mac OS X", so iOS must be checked before "Mac".
         if (userAgent.match(/iPhone|iPad|iPod/i)) return "iOS";
+        if (userAgent.indexOf("Android") !== -1) return "Android";
+        // iPadOS 13+ reports as a Mac UA but exposes touch points; treat it as iOS too.
+        if (userAgent.indexOf("Mac") !== -1) {
+            return (navigator.maxTouchPoints || 0) > 1 ? "iOS" : "macOS";
+        }
+        if (userAgent.indexOf("Win") !== -1) return "Windows";
         if (userAgent.indexOf("Linux") !== -1) return "Linux";
         return "Windows"; // default
     }

@@ -544,6 +544,61 @@
     background: var(--ds-surface-page);
 }
 
+/* White/pink sidebar + header, instead of the original dark navy rail —
+   uses the same ds-* tokens as everything else, so light mode reads as
+   white-pink and dark mode gets a dark maroon/pink-tinted equivalent
+   rather than switching back to flat black. */
+
+.gopass-portal .gopass-sidebar {
+    background: linear-gradient(180deg, var(--ds-brand-soft), var(--ds-surface-card) 55%);
+    color: var(--ds-ink);
+    border-right: 1px solid var(--ds-border);
+}
+
+.gopass-portal .gopass-sidebar-brand {
+    background: color-mix(in srgb, var(--ds-surface-card) 85%, transparent);
+    border-bottom: 1px solid var(--ds-border);
+}
+
+.gopass-portal .gopass-sidebar-brand span {
+    color: var(--ds-ink);
+}
+
+.gopass-portal .gopass-sidebar-user {
+    border-bottom: 1px solid var(--ds-border);
+}
+
+.gopass-portal .gopass-sidebar-user .user-name {
+    color: var(--ds-ink);
+}
+
+.gopass-portal .gopass-sidebar-user .user-email {
+    color: var(--ds-ink-muted);
+}
+
+.gopass-portal .gopass-nav-section {
+    color: var(--ds-ink-muted);
+}
+
+.gopass-portal .gopass-nav-link {
+    color: var(--ds-ink-muted);
+}
+
+.gopass-portal .gopass-nav-link:hover {
+    background: color-mix(in srgb, var(--ds-brand) 10%, transparent);
+    color: var(--ds-ink);
+}
+
+.gopass-portal .gopass-nav-link.active {
+    color: var(--ds-on-brand);
+    background: var(--ds-brand);
+}
+
+.gopass-portal .gopass-topbar {
+    background: linear-gradient(180deg, var(--ds-brand-soft), var(--ds-surface-page) 70%);
+    border-bottom: 1px solid var(--ds-border);
+}
+
 /* gopass.css has a hard-coded "clean light theme" block that forces
    .gopass-main/.gopass-content/.gopass-topbar to pure white with !important
    (so older pages keep their flat white look). Reclaim the slightly-tinted
@@ -552,10 +607,16 @@
 body.gopass-portal[data-bs-theme="light"] .gopass-main,
 body.gopass-portal:not([data-bs-theme="dark"]) .gopass-main,
 body.gopass-portal[data-bs-theme="light"] .gopass-content,
-body.gopass-portal:not([data-bs-theme="dark"]) .gopass-content,
+body.gopass-portal:not([data-bs-theme="dark"]) .gopass-content {
+    background: var(--ds-surface-page) !important;
+    color: var(--ds-ink) !important;
+}
+
+/* Same !important fight, but the topbar gets the white/pink gradient
+   (not flat) to match the sidebar. */
 body.gopass-portal[data-bs-theme="light"] .gopass-topbar,
 body.gopass-portal:not([data-bs-theme="dark"]) .gopass-topbar {
-    background: var(--ds-surface-page) !important;
+    background: linear-gradient(180deg, var(--ds-brand-soft), var(--ds-surface-page) 70%) !important;
     color: var(--ds-ink) !important;
 }
 
