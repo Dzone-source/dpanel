@@ -19,11 +19,16 @@
     </div>
 {/function}
 
-{function name=product_buy_btn id=0 stock=0}
-    {if $stock == -1 || $stock > 0}
+{function name=product_buy_btn id=0 stock=0 is_current=false}
+    {if $is_current}
+        <a href="/user/order/create?product_id={$id}" class="btn btn-outline-primary w-100 gopass-product-buy">
+            <i class="ti ti-refresh"></i>
+            Mua thêm / Gia hạn
+        </a>
+    {elseif $stock == -1 || $stock > 0}
         <a href="/user/order/create?product_id={$id}" class="btn btn-primary w-100 gopass-product-buy">
             <i class="ti ti-shopping-cart"></i>
-            Mua ngay
+            Chọn gói này
         </a>
     {else}
         <button type="button" class="btn btn-secondary w-100 gopass-product-buy" disabled>
@@ -49,6 +54,17 @@
     </div>
     <div class="page-body">
         <div class="container-xl">
+            <section class="ds-card mb-4">
+                <div class="d-flex align-items-center flex-wrap gap-3">
+                    <div class="flex-fill">
+                        <div class="ds-body ds-muted">Số dư ví</div>
+                        <div class="ds-number">{$user->money|format_vnd:0}</div>
+                    </div>
+                    <a href="/user/history" class="ds-btn ds-btn-out">
+                        <i class="ti ti-plus"></i> Nạp tiền
+                    </a>
+                </div>
+            </section>
             <div class="gopass-shop">
                 <ul class="nav gopass-shop-tabs" data-bs-toggle="tabs" role="tablist">
                     <li class="nav-item" role="presentation">
@@ -80,6 +96,9 @@
                                         <article class="gopass-product-card">
                                             <div class="gopass-product-card-accent" aria-hidden="true"></div>
                                             <div class="gopass-product-card-body">
+                                                {if $tabp->is_current}
+                                                <span class="ds-pill ds-pill-go mb-2">Bạn đang dùng gói này</span>
+                                                {/if}
                                                 <div class="gopass-product-name">{$tabp->name}</div>
                                                 {product_price price=$tabp->price_min}
                                                 <div class="gopass-product-features">
@@ -101,7 +120,7 @@
                                                         {product_feature icon='ti-device-mobile' value="`$tabp->content->ip_limit` thiết bị" label='Thiết bị đồng thời'}
                                                     {/if}
                                                 </div>
-                                                {product_buy_btn id=$tabp->id stock=$tabp->stock}
+                                                {product_buy_btn id=$tabp->id stock=$tabp->stock is_current=$tabp->is_current}
                                             </div>
                                         </article>
                                     </div>
@@ -123,13 +142,16 @@
                                         <article class="gopass-product-card">
                                             <div class="gopass-product-card-accent" aria-hidden="true"></div>
                                             <div class="gopass-product-card-body">
+                                                {if $bandwidth->is_current}
+                                                <span class="ds-pill ds-pill-go mb-2">Bạn đang dùng gói này</span>
+                                                {/if}
                                                 <div class="gopass-product-name">{$bandwidth->name}</div>
                                                 <div class="gopass-product-tagline text-secondary small mb-2">{$bandwidth->tagline}</div>
                                                 {product_price price=$bandwidth->price}
                                                 <div class="gopass-product-features">
                                                     {product_feature icon='ti-database' value="`$bandwidth->content->bandwidth` GB" label='Lưu lượng khả dụng'}
                                                 </div>
-                                                {product_buy_btn id=$bandwidth->id stock=$bandwidth->stock}
+                                                {product_buy_btn id=$bandwidth->id stock=$bandwidth->stock is_current=$bandwidth->is_current}
                                             </div>
                                         </article>
                                     </div>
@@ -151,6 +173,9 @@
                                         <article class="gopass-product-card">
                                             <div class="gopass-product-card-accent" aria-hidden="true"></div>
                                             <div class="gopass-product-card-body">
+                                                {if $time->is_current}
+                                                <span class="ds-pill ds-pill-go mb-2">Bạn đang dùng gói này</span>
+                                                {/if}
                                                 <div class="gopass-product-name">{$time->name}</div>
                                                 {product_price price=$time->price_min}
                                                 <div class="gopass-product-features">
@@ -171,7 +196,7 @@
                                                         {product_feature icon='ti-device-mobile' value="`$time->content->ip_limit` thiết bị" label='Thiết bị đồng thời'}
                                                     {/if}
                                                 </div>
-                                                {product_buy_btn id=$time->id stock=$time->stock}
+                                                {product_buy_btn id=$time->id stock=$time->stock is_current=$time->is_current}
                                             </div>
                                         </article>
                                     </div>

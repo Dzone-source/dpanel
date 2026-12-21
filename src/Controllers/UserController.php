@@ -33,7 +33,6 @@ final class UserController extends BaseController
      */
     public function index(ServerRequest $request, Response $response, array $args): ResponseInterface
     {
-        $captcha = [];
         $traffic_logs = [];
         $class_expire_ts = strtotime((string) $this->user->class_expire);
         $class_expire_days = ($class_expire_ts !== false && $class_expire_ts > time())
@@ -43,12 +42,6 @@ final class UserController extends BaseController
             ->orderBy('status', 'desc')
             ->orderBy('sort')
             ->orderBy('date', 'desc')->first();
-
-        if (Config::obtain('enable_checkin') &&
-            Config::obtain('enable_checkin_captcha') &&
-            $this->user->isAbleToCheckin()) {
-            $captcha = Captcha::generate();
-        }
 
         if (Config::obtain('traffic_log')) {
             $hourly_usage = Analytics::getUserTodayHourlyUsage($this->user->id);
@@ -121,7 +114,6 @@ final class UserController extends BaseController
         return $response->write(
             $this->view()
                 ->assign('ann', $ann)
-                ->assign('captcha', $captcha)
                 ->assign('traffic_logs', json_encode($traffic_logs))
                 ->assign('class_expire_days', $class_expire_days)
                 ->assign('UniversalSub', $universalSub)

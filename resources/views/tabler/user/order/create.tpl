@@ -6,10 +6,10 @@
             <div class="row align-items-center">
                 <div class="col">
                     <h2 class="page-title">
-                        <span class="home-title">Tạo đơn hàng</span>
+                        <span class="home-title">Xác nhận &amp; thanh toán</span>
                     </h2>
                     <div class="page-pretitle my-3">
-                        <span class="home-subtitle">Tạo đơn hàng sản phẩm</span>
+                        <span class="home-subtitle">Chọn thời hạn rồi bấm Thanh toán</span>
                     </div>
                 </div>
             </div>
@@ -167,7 +167,7 @@
                     </div>
                     <div class="card my-3">
                         <div class="card-body">
-                            <button class="btn btn-primary w-100 my-3 gopass-busy-submit"
+                            <button class="ds-btn ds-btn-go ds-btn-big my-3 gopass-busy-submit"
                                     type="button"
                                     hx-post="/user/order/create" hx-swap="none"
                                     hx-disabled-elt="this"
@@ -180,7 +180,7 @@
                                         option_index: (document.getElementById("option-index") ? document.getElementById("option-index").value : ""),
                                         option_days: (document.querySelector(".gopass-order-option.is-selected") ? document.querySelector(".gopass-order-option.is-selected").getAttribute("data-days") : "")
                                     {rdelim}'>
-                                Tạo đơn hàng
+                                Thanh toán
                             </button>
                         </div>
                     </div>

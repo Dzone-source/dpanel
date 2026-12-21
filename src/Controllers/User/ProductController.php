@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controllers\User;
 
 use App\Controllers\BaseController;
+use App\Models\Order;
 use App\Models\Product;
 use Exception;
 use Psr\Http\Message\ResponseInterface;
@@ -19,6 +20,12 @@ final class ProductController extends BaseController
      */
     public function index(ServerRequest $request, Response $response, array $args): ResponseInterface
     {
+        $currentProductId = (new Order())->where('user_id', $this->user->id)
+            ->where('status', 'activated')
+            ->whereIn('product_type', ['tabp', 'time', 'bandwidth'])
+            ->orderByDesc('id')
+            ->value('product_id');
+
         $tabps = (new Product())->where('status', '1')
             ->where('type', 'tabp')
             ->orderBy('id')
@@ -39,6 +46,7 @@ final class ProductController extends BaseController
             $tabp->options = Product::normalizeOptions($tabp->content);
             $tabp->has_options = $tabp->options !== [];
             $tabp->tagline = Product::packageTagline($tabp->name);
+            $tabp->is_current = $currentProductId !== null && (int) $tabp->id === (int) $currentProductId;
             if ($tabp->has_options) {
                 $prices = array_column($tabp->options, 'price');
                 $tabp->price_min = min($prices);
@@ -54,6 +62,7 @@ final class ProductController extends BaseController
             $bandwidth->options = [];
             $bandwidth->has_options = false;
             $bandwidth->tagline = Product::packageTagline($bandwidth->name);
+            $bandwidth->is_current = $currentProductId !== null && (int) $bandwidth->id === (int) $currentProductId;
             $bandwidth->price_min = (float) $bandwidth->price;
             $bandwidth->price_max = (float) $bandwidth->price;
         }
@@ -63,6 +72,7 @@ final class ProductController extends BaseController
             $time->options = Product::normalizeOptions($time->content);
             $time->has_options = $time->options !== [];
             $time->tagline = Product::packageTagline($time->name);
+            $time->is_current = $currentProductId !== null && (int) $time->id === (int) $currentProductId;
             if ($time->has_options) {
                 $prices = array_column($time->options, 'price');
                 $time->price_min = min($prices);

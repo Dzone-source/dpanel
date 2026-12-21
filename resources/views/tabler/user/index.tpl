@@ -361,53 +361,6 @@
                     </div>
                 </div>
                 {/if}
-                {if $public_setting['enable_checkin']}
-                <div class="col-lg-6 col-sm-12">
-                    <div class="card">
-                        <div class="card-stamp">
-                            <div class="card-stamp-icon bg-green">
-                                <i class="ti ti-check"></i>
-                            </div>
-                        </div>
-                        <div class="card-body">
-                            <h3 class="card-title">Điểm danh hàng ngày</h3>
-                            <p>
-                                Điểm danh để nhận lưu lượng trong khoảng
-                                {if $public_setting['checkin_min'] !== $public_setting['checkin_max']}
-                                &nbsp;
-                                <code>{$public_setting['checkin_min']} MB</code>
-                                đến
-                                <code>{$public_setting['checkin_max']} MB</code>
-                                {else}
-                                <code>{$public_setting['checkin_min']} MB</code>
-                                {/if}
-                            </p>
-                            <p>
-                                Lần điểm danh gần nhất: <code id="last-checkin-time">{$user->lastCheckInTime()}</code>
-                            </p>
-                        </div>
-                        <div class="card-footer">
-                            <div class="d-flex">
-                                {if !$user->isAbleToCheckin()}
-                                <button id="check-in" class="btn btn-primary ms-auto" disabled>Đã điểm danh</button>
-                                {else}
-                                {if $public_setting['enable_checkin_captcha']}
-                                {include file='captcha/div.tpl'}
-                                {/if}
-                                <button id="check-in" class="btn btn-primary ms-auto"
-                                    hx-post="/user/checkin" hx-swap="none" hx-vals='js:{
-                                    {if $public_setting['enable_checkin_captcha']}
-                                    {include file='captcha/ajax.tpl'}
-                                    {/if}
-                                    }'>
-                                    Điểm danh
-                                </button>
-                                {/if}
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                {/if}
                 {if $ann !== null}
                 <div class="col-lg-6 col-sm-12">
                     <section class="ds-card">
@@ -440,10 +393,6 @@
             </div>
         </div>
     </div>
-
-    {if $public_setting['enable_checkin_captcha'] && $user->isAbleToCheckin()}
-        {include file='captcha/js.tpl'}
-    {/if}
 
     <script>
         (function () {
