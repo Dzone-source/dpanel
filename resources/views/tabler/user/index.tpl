@@ -295,7 +295,7 @@
                                 <div class="mt-3 p-3 bg-secondary-lt rounded">
                                     <h5 class="mb-2">Giảm quảng cáo & theo dõi (Google/YouTube) trong Shadowrocket</h5>
                                     <div class="small text-muted mb-2">
-                                        Sau khi thêm link Shadowrocket ở trên: vào Shadowrocket → tab <strong>Rule</strong> → <strong>Subscribe</strong> → <strong>Add</strong>, dán link dưới đây. Chỉ cần làm 1 lần.
+                                        Sau khi thêm link Shadowrocket ở trên, mở app Shadowrocket: vào <strong>Config</strong> (tab dưới cùng) → <strong>Modules</strong> → <strong>New Module</strong> → chọn thêm từ URL, dán link dưới đây. Sau khi tải xong, bật công tắc module <strong>"DPanel - Chặn quảng cáo"</strong> trong danh sách Modules (hoặc xem có dấu ✓ là đã bật). Chỉ cần làm 1 lần.
                                     </div>
                                     <div class="btn-group btn-group-sm flex-wrap">
                                         <button class="btn btn-outline-secondary copy" data-clipboard-text="{$UniversalSub}/shadowrocket-rules">
