@@ -171,15 +171,45 @@
                             </a>
                         </div>
                         <div class="card-body">
-                            <div class="mb-4 gopass-sub-block">
-                                <h4 class="mb-2">
-                                    <i class="ti ti-link"></i> Link đăng ký
+                            <div class="mb-4 gopass-onetap">
+                                <h4 class="mb-3">
+                                    <i class="ti ti-bolt"></i> Kích hoạt ClashMi — 2 bước
                                 </h4>
-                                <div class="gopass-sub-rows">
-                                    <div class="gopass-sub-row gopass-sub-row--primary">
+
+                                <div class="gopass-onetap-step">
+                                    <span class="gopass-onetap-step-num">1</span>
+                                    <div class="gopass-onetap-step-body">
+                                        <strong>Chưa có ClashMi?</strong>
+                                        <span>Tải về máy — chỉ cần làm 1 lần</span>
+                                    </div>
+                                    <a href="#" id="onetap-download-clashmi" class="btn btn-outline-primary" rel="noopener">
+                                        <i class="ti ti-download"></i> Tải app
+                                    </a>
+                                </div>
+
+                                <div class="gopass-onetap-step">
+                                    <span class="gopass-onetap-step-num">2</span>
+                                    <div class="gopass-onetap-step-body">
+                                        <strong>Đã có ClashMi rồi?</strong>
+                                        <span>Bấm nút lớn bên dưới, gói sẽ tự động thêm vào app</span>
+                                    </div>
+                                </div>
+                                <a href="#" id="sub-open-clashmi" class="btn btn-success gopass-onetap-cta" rel="noopener">
+                                    <i class="ti ti-rocket"></i>
+                                    Mở ClashMi &amp; cài đặt tự động
+                                </a>
+
+                                <div class="text-center mt-3">
+                                    <button type="button" class="btn btn-link btn-sm text-secondary p-0" data-bs-toggle="collapse"
+                                            data-bs-target="#manual-sub-link" aria-expanded="false">
+                                        Không mở được app? Lấy link dán thủ công
+                                    </button>
+                                </div>
+                                <div class="collapse mt-2" id="manual-sub-link">
+                                    <div class="gopass-sub-row gopass-sub-row--compact">
                                         <div class="gopass-sub-row-head">
-                                            <strong>ClashMi</strong>
-                                            <span>Clash Meta — ổn định nhất (khuyến nghị)</span>
+                                            <strong>Link đăng ký ClashMi</strong>
+                                            <span>Sao chép rồi dán thủ công vào ClashMi nếu nút "Mở app" không hoạt động</span>
                                         </div>
                                         <div class="gopass-sub-row-controls">
                                             <input type="text" class="form-control" value="{$UniversalSub}/clash" readonly id="sub-link-clashmi">
@@ -187,14 +217,10 @@
                                                 <button class="btn btn-primary copy" type="button" data-clipboard-text="{$UniversalSub}/clash">
                                                     <i class="ti ti-copy"></i> Sao chép
                                                 </button>
-                                                <a class="btn btn-success" id="sub-open-clashmi" href="#" rel="noopener">
-                                                    <i class="ti ti-external-link"></i> Mở app
-                                                </a>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                                <p class="text-muted small mt-2 mb-0">Sao chép rồi dán vào <strong>ClashMi</strong>, hoặc bấm <strong>Mở app</strong>. Hiddify và app khác nằm trong phần bên dưới.</p>
                             </div>
 
                             <div class="text-center">
@@ -854,6 +880,23 @@
         if (openClashMi && clashMi && clashMi.importUrl) {
             openClashMi.href = clashMi.importUrl;
             openClashMi.title = 'Mở ' + clashMi.name;
+        }
+
+        const downloadClashMi = document.getElementById('onetap-download-clashmi');
+        if (downloadClashMi && clashMi) {
+            const config = window.APP_CONFIG;
+            let downloadUrl = clashMi.downloadUrl;
+            if (!clashMi.isAppStore && downloadUrl && downloadUrl.includes('/clients/')) {
+                downloadUrl = config.enableR2Download ? '/user' + downloadUrl : downloadUrl;
+            }
+            if (downloadUrl) {
+                downloadClashMi.href = downloadUrl;
+                downloadClashMi.target = clashMi.isAppStore ? '_blank' : '_self';
+            } else {
+                downloadClashMi.classList.add('d-none');
+            }
+        } else if (downloadClashMi) {
+            downloadClashMi.classList.add('d-none');
         }
     }
 
