@@ -647,6 +647,20 @@ $_ENV['Clash_Group_Config'] = [
         // Chặn quảng cáo
         'GEOIP,ad,⛔️ Chặn quảng cáo',
         'GEOSITE,category-ads-all,⛔️ Chặn quảng cáo',
+        // Google/YouTube ad + ad-tracking domains (ad-serving only, never core
+        // video/API traffic — safe to block, won't break playback). YouTube's
+        // in-video pre-roll/mid-roll ads are now stitched into the same
+        // googlevideo.com stream as the video itself (server-side ad insertion,
+        // since mid-2024), so no domain-level rule can remove those without
+        // blocking playback entirely — these only cut banner/overlay ads and
+        // ad-tracking calls. See AdGuard: https://adguard.com/en/blog/youtube-server-side-ad-insertion.html
+        'DOMAIN-SUFFIX,doubleclick.net,⛔️ Chặn quảng cáo',
+        'DOMAIN-SUFFIX,googlesyndication.com,⛔️ Chặn quảng cáo',
+        'DOMAIN-SUFFIX,googleadservices.com,⛔️ Chặn quảng cáo',
+        'DOMAIN-SUFFIX,googletagservices.com,⛔️ Chặn quảng cáo',
+        'DOMAIN-KEYWORD,adservice.google,⛔️ Chặn quảng cáo',
+        'DOMAIN-SUFFIX,doubleverify.com,⛔️ Chặn quảng cáo',
+        'DOMAIN-SUFFIX,moatads.com,⛔️ Chặn quảng cáo',
         // :)
         // https://github.com/hoshsadiq/adblock-nocoin-list
         'DOMAIN-SUFFIX,1q2w3.fun,🛑 Chặn',

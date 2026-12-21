@@ -293,7 +293,7 @@
                                 </div>
 
                                 <div class="mt-3 p-3 bg-secondary-lt rounded">
-                                    <h5 class="mb-2">Chặn quảng cáo trong Shadowrocket</h5>
+                                    <h5 class="mb-2">Giảm quảng cáo & theo dõi (Google/YouTube) trong Shadowrocket</h5>
                                     <div class="small text-muted mb-2">
                                         Sau khi thêm link Shadowrocket ở trên: vào Shadowrocket → tab <strong>Rule</strong> → <strong>Subscribe</strong> → <strong>Add</strong>, dán link dưới đây. Chỉ cần làm 1 lần.
                                     </div>
@@ -301,6 +301,9 @@
                                         <button class="btn btn-outline-secondary copy" data-clipboard-text="{$UniversalSub}/shadowrocket-rules">
                                             <i class="ti ti-shield-check"></i> Link chặn quảng cáo
                                         </button>
+                                    </div>
+                                    <div class="small text-muted mt-2">
+                                        Chặn banner, popup và quảng cáo theo dõi (tracking) của Google/YouTube. Quảng cáo chèn giữa video (pre-roll/mid-roll) hiện được YouTube phát cùng server với video thật nên <strong>không thể chặn 100%</strong> bằng cách này mà không làm hỏng video — giống mọi app chặn quảng cáo qua DNS/proxy khác (Pi-hole, AdGuard DNS...), không riêng gì app này.
                                     </div>
                                 </div>
 
