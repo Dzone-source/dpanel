@@ -535,7 +535,6 @@
 
 /* ---------- layout: sidebar nav reduced to 5 items ---------- */
 
-.gopass-portal .gopass-sidebar,
 .gopass-portal .gopass-topbar,
 .gopass-portal .gopass-content {
     background: var(--ds-surface-page);
