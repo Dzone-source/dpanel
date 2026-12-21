@@ -82,10 +82,19 @@ final class UserController extends BaseController
             default => ['u', 'd', 'transfer_enable', 'uuid']
         };
 
-        // Do not send live alive_ip counts to XrayR: ParseUserListResponse removes users when
-        // alive_ip >= DeviceLimit (panel limit OR XrayR config DeviceLimit override) → trojan
-        // "not a valid user". Panel still tracks IPs via /aliveip for the user dashboard.
         $users = [];
+
+        // Distinct IPs per user in the same recent window used for the dashboard "online
+        // devices" count (ServerController::ONLINE_WINDOW_SECONDS), counted across ALL nodes —
+        // a user's device limit is global, not per-node. XrayR only enforces this when the
+        // DeviceLimit it receives for that user is > 0 (see node_iplimit below, gated by
+        // disable_ip_online_limit), so this stays inert unless that flag is explicitly off.
+        $aliveIpCounts = (new OnlineLog())
+            ->newQuery()
+            ->where('last_time', '>', time() - 120)
+            ->selectRaw('user_id, COUNT(DISTINCT ip) AS cnt')
+            ->groupBy('user_id')
+            ->pluck('cnt', 'user_id');
 
         // XrayR shared rate-limit buckets historically made Hiddify upload
         // speedtests look "disconnected". Default: do not send Mbps caps to XrayR.
@@ -148,7 +157,7 @@ final class UserController extends BaseController
             // Set $_ENV['disable_ip_online_limit'] = false to restore panel ip_limit.
             $disable_ip_limit = (bool) ($_ENV['disable_ip_online_limit'] ?? true);
             $user_raw->node_iplimit = $disable_ip_limit ? 0 : $ip_limit;
-            $user_raw->alive_ip = self::reportedAliveIpForXrayR();
+            $user_raw->alive_ip = (int) ($aliveIpCounts[$user_raw->id] ?? 0);
 
             if ($disableXrayrSpeedLimit) {
                 $user_raw->node_speedlimit = 0;
@@ -347,15 +356,5 @@ final class UserController extends BaseController
         }
 
         return ResponseHelper::success($response, 'ok');
-    }
-
-    /**
-     * XrayR drops users from its trojan list when alive_ip >= DeviceLimit (see
-     * api/sspanel ParseUserListResponse). Any non-zero value risks "not a valid user"
-     * when XrayR config DeviceLimit differs from panel node_iplimit or after NAT rebind.
-     */
-    private static function reportedAliveIpForXrayR(): int
-    {
-        return 0;
     }
 }

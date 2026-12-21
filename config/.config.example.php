@@ -104,7 +104,7 @@ $_ENV['jump_delay'] = 1000;               //跳转延时，单位ms
 $_ENV['keep_connect'] = true;             // Hết traffic: giữ kết nối + giảm tốc (tránh timeout)
 $_ENV['keep_connect_speedlimit'] = 100;   // Mbps khi keep_connect (5 Mbps quá thấp → Hiddify tưởng disconnect)
 $_ENV['disable_xrayr_speed_limit'] = true; // Không gửi node_speedlimit cho XrayR (tránh rate-limit cắt upload)
-$_ENV['disable_ip_online_limit'] = true;  // Tạm tắt limit IP online gửi XrayR (true = không giới hạn)
+$_ENV['disable_ip_online_limit'] = true;  // false = áp dụng giới hạn thiết bị đồng thời (XrayR sẽ chặn thiết bị vượt giới hạn). Bật thử trên 1 node trước khi bật toàn bộ.
 
 //Other-----------------------------------------------------------------------------------------------------------------
 // cdn.jsdelivr.net / fastly.jsdelivr.net / testingcf.jsdelivr.net
