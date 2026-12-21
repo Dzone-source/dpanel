@@ -124,80 +124,101 @@
         <div class="container-xl">
             <div class="row row-cards">
                 <div class="col-12">
-                    <div class="row row-cards gopass-info-grid">
-                        <div class="col-12">
-                            <div class="card gopass-stat-card{if $plan_card.cta} gopass-stat-card--cta{/if}{if $plan_card.buy_new} gopass-stat-card--buy{/if}">
-                                <div class="card-body">
-                                    <div class="gopass-stat-tile">
-                                        <div class="gopass-stat-tile-top">
-                                            <div class="gopass-stat-icon {$plan_card.gradient}">
-                                                <i class="ti {$plan_card.icon}"></i>
-                                            </div>
-                                        </div>
-                                        <div class="gopass-stat-main">
-                                            <div class="gopass-stat-text">
-                                                <div class="gopass-stat-value">{$plan_card.value}</div>
-                                                {if $plan_card.subvalue ne ''}
-                                                <div class="gopass-stat-subvalue">{$plan_card.subvalue}</div>
-                                                {/if}
-                                            </div>
-                                            {if $plan_card.cta}
-                                            <a href="{$plan_card.action_url}" class="btn btn-primary gopass-stat-tile-btn">
-                                                <i class="ti ti-shopping-cart"></i>
-                                                <span>{$plan_card.cta_label}</span>
-                                            </a>
-                                            {elseif $plan_card.buy_new}
-                                            <a href="{$plan_card.action_url}" class="btn gopass-stat-buy-new gopass-stat-tile-btn">
-                                                <i class="ti ti-shopping-cart"></i>
-                                                <span>{$plan_card.buy_new_label}</span>
-                                            </a>
-                                            {/if}
-                                        </div>
-                                    </div>
+                    <section class="ds-card">
+                        <div class="d-flex flex-column flex-md-row gap-4">
+                            <div class="flex-fill">
+                                {if $plan_card.cta}
+                                    <span class="ds-pill ds-pill-mute">Chưa kích hoạt</span>
+                                {else}
+                                    <span class="ds-pill ds-pill-go">Gói đang hoạt động</span>
+                                {/if}
+                                <h2 class="ds-title" style="margin-top:10px">{$plan_card.value}</h2>
+                                {if $plan_card.subvalue ne ''}
+                                <p class="ds-body ds-muted" style="margin:2px 0 var(--ds-space-4)">{$plan_card.subvalue}</p>
+                                {/if}
+                                <div class="d-flex align-items-center flex-wrap gap-3">
+                                    {if $plan_card.cta}
+                                    <a href="{$plan_card.action_url}" class="ds-btn ds-btn-brand">
+                                        <i class="ti ti-shopping-cart"></i> {$plan_card.cta_label}
+                                    </a>
+                                    {elseif $plan_card.buy_new}
+                                    <a href="{$plan_card.action_url}" class="ds-btn ds-btn-brand">
+                                        <i class="ti ti-shopping-cart"></i> {$plan_card.buy_new_label}
+                                    </a>
+                                    {/if}
+                                    <a href="{$device_info.action_url}" class="ds-body ds-muted" style="text-decoration:none">
+                                        <i class="ti ti-devices"></i>
+                                        {$device_info.title}: <strong id="live-online-devices" data-live="online-devices" style="color:var(--ds-ink)">{$device_info.value}</strong>
+                                    </a>
                                 </div>
                             </div>
+                            {if $user->transfer_enable > 0}
+                            <div style="min-width:0;flex:0 0 auto;width:100%;max-width:280px">
+                                <div class="ds-number">{$user->unusedTraffic()} <small class="ds-body ds-muted" style="font-weight:600">còn lại</small></div>
+                                {assign var=last_pct value=$user->lastUsedTrafficPercent()}
+                                {assign var=today_pct value=$user->todayUsedTrafficPercent()}
+                                <div class="ds-bar" style="margin:12px 0 8px" role="img" aria-label="Tiến độ lưu lượng còn lại">
+                                    <i style="width:{$user->unusedTrafficPercent()}%"></i>
+                                </div>
+                                <div class="d-flex justify-content-between ds-body ds-muted">
+                                    <span>Đã dùng {$user->usedTraffic()} / {$user->enableTraffic()}</span>
+                                    <span>Hôm nay: {$user->todayUsedTraffic()}</span>
+                                </div>
+                            </div>
+                            {/if}
                         </div>
-                    </div>
+                    </section>
                 </div>
-                
+
                 <div class="col-lg-6 col-sm-12">
                     <div class="card">
                         <div class="card-header gopass-quick-header">
-                            <h3 class="card-title">Cấu hình nhanh</h3>
-                            <a href="{$device_info.action_url}" class="gopass-device-chip" aria-label="{$device_info.title}">
-                                <i class="ti ti-devices"></i>
-                                <span class="gopass-device-chip-label">Thiết bị</span>
-                                <strong id="live-online-devices" data-live="online-devices">{$device_info.value}</strong>
-                            </a>
+                            <h3 class="card-title">Kết nối trong 2 bước</h3>
                         </div>
                         <div class="card-body">
-                            <div class="mb-4 gopass-onetap">
-                                <h4 class="mb-3">
-                                    <i class="ti ti-bolt"></i> Kích hoạt ClashMi — 2 bước
-                                </h4>
+                            <div class="mb-4">
+                                <p class="ds-body ds-muted" style="margin:-4px 0 var(--ds-space-4)">
+                                    Làm lần lượt từ trên xuống. Mất khoảng 2 phút.
+                                </p>
 
-                                <div class="gopass-onetap-step">
-                                    <span class="gopass-onetap-step-num">1</span>
-                                    <div class="gopass-onetap-step-body">
-                                        <strong>Chưa có ClashMi?</strong>
-                                        <span>Tải về máy — chỉ cần làm 1 lần</span>
-                                    </div>
-                                    <a href="#" id="onetap-download-clashmi" class="btn btn-outline-primary" rel="noopener">
-                                        <i class="ti ti-download"></i> Tải app
-                                    </a>
+                                <p style="font-weight:600;margin-bottom:var(--ds-space-2)">Bạn đang dùng máy nào?</p>
+                                <div class="d-flex gap-2 mb-4" id="qs-os-tabs" role="group" aria-label="Chọn loại máy">
+                                    <button type="button" class="ds-chip flex-fill" data-os="Android" aria-pressed="false">Android</button>
+                                    <button type="button" class="ds-chip flex-fill" data-os="iOS" aria-pressed="false">iPhone</button>
+                                    <button type="button" class="ds-chip flex-fill" data-os="Windows" aria-pressed="false">Máy tính</button>
                                 </div>
 
-                                <div class="gopass-onetap-step">
-                                    <span class="gopass-onetap-step-num">2</span>
-                                    <div class="gopass-onetap-step-body">
-                                        <strong>Đã có ClashMi rồi?</strong>
-                                        <span>Bấm nút lớn bên dưới, gói sẽ tự động thêm vào app</span>
-                                    </div>
-                                </div>
-                                <a href="#" id="sub-open-clashmi" class="btn btn-success gopass-onetap-cta" rel="noopener">
-                                    <i class="ti ti-rocket"></i>
-                                    Mở ClashMi &amp; cài đặt tự động
-                                </a>
+                                <ol class="ds-steps">
+                                    <li class="ds-step is-now" id="qs-step1">
+                                        <span class="ds-step-num">1</span>
+                                        <div>
+                                            <h3 class="ds-step-title">Cài ứng dụng ClashMi</h3>
+                                            <p>Chỉ cần làm 1 lần. Đã có ClashMi trong máy thì bấm "Tôi đã có app".</p>
+                                            <div class="ds-acts">
+                                                <a href="#" id="onetap-download-clashmi" class="ds-btn ds-btn-out" rel="noopener">
+                                                    <i class="ti ti-download"></i> Tải ClashMi
+                                                </a>
+                                                <button type="button" id="qs-have-app" class="ds-btn ds-btn-ghost">Tôi đã có app</button>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li class="ds-step is-locked" id="qs-step2">
+                                        <span class="ds-step-num">2</span>
+                                        <div>
+                                            <h3 class="ds-step-title">Bấm nút xanh để thêm gói vào app</h3>
+                                            <p>App sẽ tự mở và tự thêm gói. Bạn không cần gõ gì.</p>
+                                            <a href="#" id="sub-open-clashmi" class="ds-btn ds-btn-go ds-btn-big" rel="noopener">
+                                                <i class="ti ti-rocket"></i> Kết nối ngay
+                                            </a>
+                                            <div class="ds-note" id="qs-after" style="display:none;margin-top:var(--ds-space-3)">
+                                                <div class="ds-note-body">
+                                                    <strong>Gần xong rồi!</strong>
+                                                    Trong app ClashMi, bấm "Thêm" nếu được hỏi, rồi gạt công tắc kết nối sang bật. Thấy chữ "Đã kết nối" là dùng được.
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </li>
+                                </ol>
 
                                 <div class="text-center mt-3">
                                     <button type="button" class="btn btn-link btn-sm text-secondary p-0" data-bs-toggle="collapse"
@@ -330,104 +351,16 @@
                     </div>
                 </div>
 
+                {if $public_setting['traffic_log']}
                 <div class="col-lg-6 col-sm-12">
-                    <div class="vstack gap-3">
-                        <div class="card gopass-traffic-card">
-                            <div class="card-body">
-                                <div class="gopass-traffic-head">
-                                    <div>
-                                        <h3 class="card-title mb-1">Sử dụng lưu lượng</h3>
-                                        <div class="gopass-traffic-sub">
-                                            {if $user->transfer_enable > 0}
-                                            Tổng gói: <strong>{$user->enableTraffic()}</strong>
-                                            {else}
-                                            Chưa có gói lưu lượng
-                                            {/if}
-                                        </div>
-                                    </div>
-                                    {if $user->transfer_enable > 0}
-                                    <div class="gopass-traffic-remain-badge">
-                                        {$user->unusedTrafficPercent()|string_format:"%.0f"}% còn lại
-                                    </div>
-                                    {else}
-                                    <div class="gopass-traffic-remain-badge gopass-traffic-remain-badge--empty">
-                                        Chưa kích hoạt
-                                    </div>
-                                    {/if}
-                                </div>
-
-                                {if $user->transfer_enable > 0}
-                                {assign var=last_pct value=$user->lastUsedTrafficPercent()}
-                                {assign var=today_pct value=$user->todayUsedTrafficPercent()}
-                                <div class="gopass-traffic-bar progress" role="progressbar"
-                                     aria-label="Tiến độ lưu lượng"
-                                     aria-valuenow="{math equation='a+b' a=$last_pct b=$today_pct}"
-                                     aria-valuemin="0" aria-valuemax="100">
-                                    {if $last_pct > 0}
-                                    <div class="progress-bar gopass-traffic-bar-used"
-                                         style="width: {$last_pct}%"></div>
-                                    {/if}
-                                    {if $today_pct > 0}
-                                    <div class="progress-bar gopass-traffic-bar-today"
-                                         style="width: {$today_pct}%"></div>
-                                    {/if}
-                                    {if $last_pct == 0 && $today_pct == 0}
-                                    <div style="width:100%"></div>
-                                    {/if}
-                                </div>
-                                {/if}
-
-                                <div class="gopass-traffic-stats">
-                                    <div class="gopass-traffic-stat gopass-traffic-stat--used">
-                                        <div class="gopass-traffic-stat-label">
-                                            <span class="gopass-traffic-dot"></span>
-                                            Đã dùng
-                                        </div>
-                                        <div class="gopass-traffic-stat-value">{$user->usedTraffic()}</div>
-                                    </div>
-                                    <div class="gopass-traffic-stat gopass-traffic-stat--today">
-                                        <div class="gopass-traffic-stat-label">
-                                            <span class="gopass-traffic-dot"></span>
-                                            Hôm nay
-                                        </div>
-                                        <div class="gopass-traffic-stat-value">{$user->todayUsedTraffic()}</div>
-                                    </div>
-                                    <div class="gopass-traffic-stat gopass-traffic-stat--left">
-                                        <div class="gopass-traffic-stat-label">
-                                            <span class="gopass-traffic-dot"></span>
-                                            Còn lại
-                                        </div>
-                                        <div class="gopass-traffic-stat-value">{$user->unusedTraffic()}</div>
-                                    </div>
-                                </div>
-
-                                {if $user->class === 0}
-                                <a href="/user/product" class="btn btn-primary w-100 gopass-traffic-cta">
-                                    <i class="ti ti-shopping-cart"></i>
-                                    Đến cửa hàng mua gói dịch vụ
-                                </a>
-                                {else}
-                                <div class="gopass-traffic-expire">
-                                    <i class="ti ti-calendar-event"></i>
-                                    <span>
-                                        Gói <strong>LV. {$user->class}</strong> hết hạn sau
-                                        <strong>{$class_expire_days} ngày</strong>
-                                        <span class="gopass-traffic-expire-date">({$user->class_expire})</span>
-                                    </span>
-                                </div>
-                                {/if}
-                            </div>
+                    <div class="card mb-0">
+                        <div class="card-body">
+                            <h3 class="card-title">Lưu lượng theo giờ</h3>
+                            <div id="traffic-log"></div>
                         </div>
-                        {if $public_setting['traffic_log']}
-                        <div class="card mb-0">
-                            <div class="card-body">
-                                <h3 class="card-title">Lưu lượng theo giờ</h3>
-                                <div id="traffic-log"></div>
-                            </div>
-                        </div>
-                        {/if}
                     </div>
                 </div>
+                {/if}
                 {if $public_setting['enable_checkin']}
                 <div class="col-lg-6 col-sm-12">
                     <div class="card">
@@ -475,27 +408,34 @@
                     </div>
                 </div>
                 {/if}
+                {if $ann !== null}
                 <div class="col-lg-6 col-sm-12">
-                    <div class="card">
-                        <div class="ribbon ribbon-top bg-yellow">
-                            <i class="ti ti-bell-ringing icon"></i>
-                        </div>
-                        <div class="card-body">
-                            <h3 class="card-title">
-                                Thông báo ghim
-                                {if $ann !== null}
-                                <span class="card-subtitle">{$ann->date}</span>
-                                {/if}
-                            </h3>
-                            <p class="text-secondary">
-                                {if $ann !== null}
-                                {$ann->content}
-                                {else}
-                                Chưa có thông báo
-                                {/if}
-                            </p>
-                        </div>
-                    </div>
+                    <section class="ds-card">
+                        <h2 class="ds-title">
+                            Thông báo
+                            <span class="ds-body ds-muted" style="font-weight:400">{$ann->date}</span>
+                        </h2>
+                        <p class="ds-body ds-muted" style="margin:var(--ds-space-2) 0 0">{$ann->content}</p>
+                    </section>
+                </div>
+                {/if}
+                <div class="col-lg-6 col-sm-12">
+                    <section class="ds-card">
+                        <h2 class="ds-title">Cần giúp?</h2>
+                        <p class="ds-body ds-muted" style="margin:var(--ds-space-2) 0 var(--ds-space-3)">Nhắn Zalo, bên mình cài giúp miễn phí.</p>
+                        <a href="/user/help" class="ds-btn ds-btn-dark">
+                            <i class="ti ti-lifebuoy"></i> Đi tới Hỗ trợ
+                        </a>
+                    </section>
+                </div>
+                <div class="col-lg-6 col-sm-12">
+                    <section class="ds-card">
+                        <h2 class="ds-title">Giới thiệu bạn bè</h2>
+                        <p class="ds-body ds-muted" style="margin:var(--ds-space-2) 0 var(--ds-space-3)">Bạn bè mua gói, bạn nhận lại phần trăm vào ví.</p>
+                        <a href="/user/account#invite" class="ds-btn ds-btn-ghost">
+                            <i class="ti ti-gift"></i> Lấy link giới thiệu
+                        </a>
+                    </section>
                 </div>
             </div>
         </div>
@@ -900,6 +840,66 @@
         }
     }
 
+    function initQuickSetup() {
+        const tabs = document.querySelectorAll('#qs-os-tabs .ds-chip');
+        const step1 = document.getElementById('qs-step1');
+        const step2 = document.getElementById('qs-step2');
+        const haveAppBtn = document.getElementById('qs-have-app');
+        const downloadBtn = document.getElementById('onetap-download-clashmi');
+        const goBtn = document.getElementById('sub-open-clashmi');
+        const afterNote = document.getElementById('qs-after');
+
+        if (!tabs.length) {
+            return;
+        }
+
+        function selectOs(os) {
+            tabs.forEach(function (t) {
+                t.setAttribute('aria-pressed', String(t.dataset.os === os));
+            });
+            setQuickOpenLinks(os);
+        }
+
+        tabs.forEach(function (t) {
+            t.addEventListener('click', function () {
+                selectOs(t.dataset.os);
+            });
+        });
+
+        const guessed = detectOS();
+        selectOs(guessed === 'Android' || guessed === 'iOS' ? guessed : 'Windows');
+
+        function markStep1Done() {
+            if (!step1 || step1.classList.contains('is-done')) {
+                return;
+            }
+            step1.classList.remove('is-now');
+            step1.classList.add('is-done');
+            if (step2) {
+                step2.classList.remove('is-locked');
+                step2.classList.add('is-now');
+            }
+        }
+
+        if (haveAppBtn) {
+            haveAppBtn.addEventListener('click', markStep1Done);
+        }
+        if (downloadBtn) {
+            downloadBtn.addEventListener('click', markStep1Done);
+        }
+        if (goBtn) {
+            goBtn.addEventListener('click', function (e) {
+                if (step2 && step2.classList.contains('is-locked')) {
+                    e.preventDefault();
+                    return;
+                }
+                if (afterNote) {
+                    afterNote.style.display = '';
+                }
+            });
+        }
+    }
+
     function buildFormatClients(os) {
         const config = window.APP_CONFIG;
         const base = (config.universalSubUrl || '').replace(/\/$/, '');
@@ -1041,6 +1041,7 @@
     }
 
     document.addEventListener('DOMContentLoaded', function() {
+        safeInit(initQuickSetup, 'Kết nối trong 2 bước');
         safeInit(initClientSelector, 'Bộ chọn ứng dụng khách');
         safeInit(initClipboard, 'Chức năng clipboard');
         safeInit(initAdvancedCollapse, 'Thu gọn app nâng cao');

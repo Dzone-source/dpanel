@@ -630,3 +630,58 @@ body.gopass-portal:not([data-bs-theme="dark"]) .gopass-topbar {
         flex: 0 0 auto;
     }
 }
+
+/* ---------- retarget Tabler's native .card/.btn so pages not yet
+   rebuilt with ds-* classes (traffic card, check-in, product list,
+   server list, advanced client picker...) still pick up the new look.
+   gopass.css's "clean light theme" block forces .card to pure white
+   with !important, so matching importance + the .gopass-portal scope
+   is needed here too (see the .gopass-main override above). ---------- */
+
+body.gopass-portal[data-bs-theme="light"] .card,
+body.gopass-portal:not([data-bs-theme="dark"]) .card {
+    background: var(--ds-surface-card) !important;
+    color: var(--ds-ink) !important;
+}
+
+.gopass-portal .card {
+    border: 1px solid var(--ds-border);
+    border-radius: var(--ds-radius-lg);
+    box-shadow: var(--ds-shadow-card);
+}
+
+.gopass-portal .card-title {
+    color: var(--ds-ink);
+    font-weight: 700;
+}
+
+.gopass-portal .text-secondary,
+.gopass-portal .text-muted {
+    color: var(--ds-ink-muted) !important;
+}
+
+.gopass-portal .btn {
+    border-radius: var(--ds-radius-md);
+    font-weight: 700;
+}
+
+.gopass-portal .btn-primary {
+    background: var(--ds-brand);
+    border-color: var(--ds-brand);
+    color: var(--ds-on-brand);
+}
+
+.gopass-portal .btn-primary:hover {
+    filter: brightness(0.92);
+}
+
+.gopass-portal .btn-outline-primary,
+.gopass-portal .btn-outline-secondary {
+    border-color: var(--ds-border-strong);
+    color: var(--ds-ink);
+}
+
+.gopass-portal .btn-ghost-primary,
+.gopass-portal .btn-ghost-secondary {
+    color: var(--ds-ink-muted);
+}
