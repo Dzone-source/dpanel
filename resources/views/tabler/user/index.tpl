@@ -1,32 +1,10 @@
 {include file='user/header.tpl'}
 
 <style>
-/* Animation classes for collapsible sections */
-.collapsible-section {
-    transition: all 0.35s ease;
-    overflow: hidden;
-}
-
-.collapsible-section.collapsing {
-    opacity: 0.3;
-    transform: scale(0.98);
-}
-
-.collapsible-section.expanded {
-    opacity: 1;
-    transform: scale(1);
-}
-
 /* Client item hover effects */
 .client-item:hover {
     border-color: var(--tblr-primary) !important;
     box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
-}
-
-/* Copy button feedback */
-.copy.copied {
-    background-color: var(--tblr-success) !important;
-    border-color: var(--tblr-success) !important;
 }
 
 .recommended-section {

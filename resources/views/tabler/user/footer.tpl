@@ -145,14 +145,6 @@
                         qrcode.makeCode(res.data[key]);
                         continue;
                     }
-                    if (key === "last-checkin-time") {
-                        const checkInBtn = document.getElementById("check-in");
-                        if (checkInBtn) {
-                            checkInBtn.textContent = "Đã điểm danh";
-                            checkInBtn.disabled = true;
-                        }
-                        continue;
-                    }
                     const element = document.getElementById(key);
                     if (element) {
                         if (element.tagName === "INPUT" || element.tagName === "TEXTAREA") {

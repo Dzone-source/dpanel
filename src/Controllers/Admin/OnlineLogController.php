@@ -55,7 +55,8 @@ final class OnlineLogController extends BaseController
         $page = (int) $request->getParam('start') / $length + 1;
         $draw = $request->getParam('draw');
 
-        $online_log = OnlineLog::query()->where('last_time', '>', time() - 90);
+        // Matches the 120s window XrayR enforcement and the user-facing device count use (ServerController::ONLINE_WINDOW_SECONDS).
+        $online_log = OnlineLog::query()->where('last_time', '>', time() - 120);
 
         $search = $request->getParam('search')['value'];
 

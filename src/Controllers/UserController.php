@@ -159,8 +159,10 @@ final class UserController extends BaseController
      */
     private function getOnlineDevicesData(): array
     {
+        // Matches the 120s window XrayR enforcement uses (ServerController::ONLINE_WINDOW_SECONDS),
+        // so this card never shows a different "online" count than what actually gets blocked.
         $online = (new OnlineLog())->where('user_id', $this->user->id)
-            ->where('last_time', '>', time() - 90)
+            ->where('last_time', '>', time() - 120)
             ->count();
         $limit = (int) $this->user->node_iplimit;
 

@@ -27,8 +27,9 @@ final class ProfileController extends BaseController
     {
         $logins = [];
         $subs = [];
+        // Matches the 120s window XrayR enforcement uses (ServerController::ONLINE_WINDOW_SECONDS).
         $ips = (new OnlineLog())->where('user_id', $this->user->id)
-            ->where('last_time', '>', time() - 90)->orderByDesc('last_time')->get();
+            ->where('last_time', '>', time() - 120)->orderByDesc('last_time')->get();
 
         if (Config::obtain('login_log')) {
             $logins = (new LoginIp())->where('userid', $this->user->id)
