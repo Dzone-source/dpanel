@@ -13,6 +13,7 @@
     <link href="https://{$config['jsdelivr_url']}/npm/@tabler/core@1.0.0-beta20/dist/css/tabler.min.css" rel="stylesheet"/>
     <link href="/assets/css/tabler-icons.min.css?v=3.31.0" rel="stylesheet"/>
     <link href="/assets/css/gopass.css?v=20260903pexels" rel="stylesheet"/>
+    <link href="/assets/css/portal.css?v=1" rel="stylesheet"/>
     <script src="/assets/js/fuck.min.js"></script>
     <script src="https://{$config['jsdelivr_url']}/npm/qrcode_js@latest/qrcode.min.js"></script>
     <script src="https://{$config['jsdelivr_url']}/npm/clipboard@latest/dist/clipboard.min.js"></script>
@@ -41,11 +42,11 @@
 </head>
 
 {if $user->is_dark_mode == 1}
-<body class="gopass-theme" data-bs-theme="dark" data-gopass-theme-mode="1">
+<body class="gopass-theme gopass-portal" data-bs-theme="dark" data-gopass-theme-mode="1">
 {elseif $user->is_dark_mode == 2}
-<body class="gopass-theme" data-bs-theme="auto" data-gopass-theme-mode="2">
+<body class="gopass-theme gopass-portal" data-bs-theme="auto" data-gopass-theme-mode="2">
 {else}
-<body class="gopass-theme" data-bs-theme="light" data-gopass-theme-mode="0">
+<body class="gopass-theme gopass-portal" data-bs-theme="light" data-gopass-theme-mode="0">
 {/if}
 <script>
     (function () {
@@ -80,68 +81,21 @@
         </div>
 
         <nav class="gopass-nav">
-            <div class="gopass-nav-section">Trang chính</div>
             <a class="gopass-nav-link" href="/user">
                 <i class="ti ti-home"></i> Trang chủ
             </a>
-            <a class="gopass-nav-link" href="/user/server">
-                <i class="ti ti-server"></i> Máy chủ
-                <span class="gopass-nav-badge">Hot</span>
-            </a>
-
-            <div class="gopass-nav-section">Tài khoản</div>
-            <a class="gopass-nav-link" href="/user/profile">
-                <i class="ti ti-user"></i> Thông tin
-            </a>
-            <a class="gopass-nav-link" href="/user/edit">
-                <i class="ti ti-settings"></i> Hồ sơ
-            </a>
-            <a class="gopass-nav-link" href="/user/money">
-                <i class="ti ti-wallet"></i> Ví tiền
-            </a>
-            <a class="gopass-nav-link" href="/user/invite">
-                <i class="ti ti-friends"></i> Mời bạn
-            </a>
-
-            <div class="gopass-nav-section">Cửa hàng</div>
             <a class="gopass-nav-link" href="/user/product">
-                <i class="ti ti-shopping-cart"></i> Sản phẩm
+                <i class="ti ti-shopping-cart"></i> Mua gói
             </a>
-            <a class="gopass-nav-link" href="/user/order">
-                <i class="ti ti-file-invoice"></i> Đơn hàng
+            <a class="gopass-nav-link" href="/user/history">
+                <i class="ti ti-receipt"></i> Lịch sử
             </a>
-            <a class="gopass-nav-link" href="/user/invoice">
-                <i class="ti ti-receipt"></i> Hóa đơn
+            <a class="gopass-nav-link" href="/user/help">
+                <i class="ti ti-lifebuoy"></i> Hỗ trợ
             </a>
-
-            <div class="gopass-nav-section">Hỗ trợ</div>
-            <a class="gopass-nav-link" href="/user/announcement">
-                <i class="ti ti-speakerphone"></i> Thông báo
+            <a class="gopass-nav-link" href="/user/account">
+                <i class="ti ti-user"></i> Tài khoản
             </a>
-            {if $public_setting['enable_ticket']|default:false}
-            <a class="gopass-nav-link" href="/user/ticket">
-                <i class="ti ti-ticket"></i> Phiếu hỗ trợ
-            </a>
-            {/if}
-            {if ($public_setting['display_docs']|default:false) &&
-            (! ($public_setting['display_docs_only_for_paid_user']|default:false) || $user->class !== 0)}
-            <a class="gopass-nav-link" href="/user/docs">
-                <i class="ti ti-book"></i> Tài liệu
-            </a>
-            {/if}
-            <a class="gopass-nav-link" href="/user/rate">
-                <i class="ti ti-chart-bar"></i> Hệ số lưu lượng
-            </a>
-
-            <div class="gopass-nav-section">Kiểm duyệt</div>
-            <a class="gopass-nav-link" href="/user/detect">
-                <i class="ti ti-shield-check"></i> Quy tắc
-            </a>
-            {if $public_setting['display_detect_log']|default:false}
-            <a class="gopass-nav-link" href="/user/detect/log">
-                <i class="ti ti-list"></i> Nhật ký
-            </a>
-            {/if}
 
             {if $user->is_admin}
             <div class="gopass-nav-section">Quản trị</div>

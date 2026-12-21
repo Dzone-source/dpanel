@@ -39,6 +39,8 @@ return static function (Slim\App $app): void {
         // 文档
         $group->get('/docs', App\Controllers\User\DocsController::class . ':index');
         $group->get('/docs/{id:[0-9]+}/view', App\Controllers\User\DocsController::class . ':detail');
+        // Tài khoản (gộp Thông tin + Hồ sơ + Mời bạn + Máy chủ + Cài đặt)
+        $group->get('/account', App\Controllers\User\AccountController::class . ':index');
         // 个人资料
         $group->get('/profile', App\Controllers\User\ProfileController::class . ':index');
         // Invite
@@ -54,6 +56,9 @@ return static function (Slim\App $app): void {
         // 审计
         $group->get('/detect', App\Controllers\User\DetectRuleController::class . ':index');
         $group->get('/detect/log', App\Controllers\User\DetectLogController::class . ':index');
+        // Hỗ trợ (gộp Thông báo + Phiếu hỗ trợ + Zalo)
+        $group->get('/help', App\Controllers\User\HelpController::class . ':index');
+        $group->post('/help/ticket', App\Controllers\User\HelpController::class . ':createTicket');
         // 工单
         $group->get('/ticket', App\Controllers\User\TicketController::class . ':index');
         $group->get('/ticket/create', App\Controllers\User\TicketController::class . ':create');
@@ -99,6 +104,8 @@ return static function (Slim\App $app): void {
         $group->post('/order/create', App\Controllers\User\OrderController::class . ':process');
         $group->get('/order/{id:[0-9]+}/view', App\Controllers\User\OrderController::class . ':detail');
         $group->post('/order/ajax', App\Controllers\User\OrderController::class . ':ajax');
+        // Lịch sử (gộp Đơn hàng + Hóa đơn + Ví)
+        $group->get('/history', App\Controllers\User\HistoryController::class . ':index');
         // 账单页面
         $group->get('/invoice', App\Controllers\User\InvoiceController::class . ':index');
         $group->get('/invoice/{id:[0-9]+}/view', App\Controllers\User\InvoiceController::class . ':detail');

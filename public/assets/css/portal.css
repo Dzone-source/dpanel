@@ -1,0 +1,632 @@
+/*
+ * Portal design system — "Panel Khách Hàng" tokens + components.
+ * Scoped under .gopass-portal so it never touches admin/landing pages
+ * that still use the older --gopass-* tokens in gopass.css.
+ */
+
+.gopass-portal {
+    --ds-surface-page: #f6f7f9;
+    --ds-surface-card: #ffffff;
+    --ds-surface-sunken: #f1f3f6;
+    --ds-ink: #1c2026;
+    --ds-ink-muted: #545d69;
+    --ds-border: #dfe3e8;
+    --ds-border-strong: #8a94a1;
+    --ds-brand: #d01f2f;
+    --ds-brand-soft: #fdecee;
+    --ds-on-brand: #ffffff;
+    --ds-go: #15803d;
+    --ds-go-soft: #e7f6ec;
+    --ds-on-go: #ffffff;
+    --ds-info: #1d4ed8;
+    --ds-info-soft: #eaf0ff;
+    --ds-warn: #a14a00;
+    --ds-warn-soft: #fff3e2;
+    --ds-focus: #1d4ed8;
+    --ds-shadow-card: 0 1px 2px rgba(16, 24, 40, 0.06), 0 4px 16px rgba(16, 24, 40, 0.06);
+
+    --ds-space-1: 4px;
+    --ds-space-2: 8px;
+    --ds-space-3: 12px;
+    --ds-space-4: 16px;
+    --ds-space-6: 24px;
+    --ds-space-8: 32px;
+    --ds-radius-sm: 8px;
+    --ds-radius-md: 12px;
+    --ds-radius-lg: 18px;
+    --ds-radius-pill: 999px;
+    --ds-tap-min: 48px;
+    --ds-tap-primary: 60px;
+    --ds-font-sans: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+    background: var(--ds-surface-page);
+    color: var(--ds-ink);
+    font-family: var(--ds-font-sans);
+}
+
+[data-bs-theme="dark"] .gopass-portal {
+    --ds-surface-page: #121417;
+    --ds-surface-card: #1b1e23;
+    --ds-surface-sunken: #24282e;
+    --ds-ink: #f2f4f7;
+    --ds-ink-muted: #a9b1bc;
+    --ds-border: #343a42;
+    --ds-border-strong: #6b7480;
+    --ds-brand: #ff5a67;
+    --ds-brand-soft: #3a1d21;
+    --ds-on-brand: #1c0a0c;
+    --ds-go: #4ade80;
+    --ds-go-soft: #15301f;
+    --ds-on-go: #06210f;
+    --ds-info: #7aa2ff;
+    --ds-info-soft: #1c2540;
+    --ds-warn: #ffb86b;
+    --ds-warn-soft: #36260f;
+    --ds-focus: #9bb8ff;
+    --ds-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.gopass-portal :focus-visible {
+    outline: 2px solid var(--ds-focus);
+    outline-offset: 2px;
+}
+
+/* ---------- text scale ---------- */
+
+.ds-title {
+    font-size: 22px;
+    line-height: 30px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.ds-step-title {
+    font-size: 18px;
+    line-height: 26px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.ds-body-lg {
+    font-size: 16px;
+    line-height: 24px;
+}
+
+.ds-body {
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.ds-number {
+    font-size: 28px;
+    line-height: 32px;
+    font-weight: 800;
+}
+
+.ds-muted {
+    color: var(--ds-ink-muted);
+}
+
+/* ---------- card ---------- */
+
+.ds-card {
+    background: var(--ds-surface-card);
+    border: 1px solid var(--ds-border);
+    border-radius: var(--ds-radius-lg);
+    box-shadow: var(--ds-shadow-card);
+    padding: var(--ds-space-6);
+}
+
+.ds-card + .ds-card {
+    margin-top: var(--ds-space-4);
+}
+
+/* ---------- buttons ---------- */
+
+.ds-btn {
+    min-height: var(--ds-tap-min);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ds-space-2);
+    padding: 10px 18px;
+    border-radius: var(--ds-radius-md);
+    border: 2px solid transparent;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.ds-btn svg {
+    width: 20px;
+    height: 20px;
+    flex: none;
+}
+
+.ds-btn-brand {
+    background: var(--ds-brand);
+    color: var(--ds-on-brand);
+}
+
+.ds-btn-go {
+    background: var(--ds-go);
+    color: var(--ds-on-go);
+}
+
+.ds-btn-out {
+    background: var(--ds-surface-card);
+    border-color: var(--ds-info);
+    color: var(--ds-info);
+}
+
+.ds-btn-ghost {
+    background: var(--ds-surface-card);
+    border-color: var(--ds-border-strong);
+    color: var(--ds-ink);
+}
+
+.ds-btn-dark {
+    background: var(--ds-ink);
+    color: var(--ds-surface-card);
+}
+
+.ds-btn-big {
+    min-height: var(--ds-tap-primary);
+    width: 100%;
+    font-size: 19px;
+}
+
+.ds-btn:disabled,
+.ds-btn[aria-disabled="true"] {
+    opacity: .55;
+    pointer-events: none;
+}
+
+/* ---------- pill / status label ---------- */
+
+.ds-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 12px;
+    border-radius: var(--ds-radius-pill);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.ds-pill::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+    flex: none;
+}
+
+.ds-pill-go {
+    background: var(--ds-go-soft);
+    color: var(--ds-go);
+}
+
+.ds-pill-warn {
+    background: var(--ds-warn-soft);
+    color: var(--ds-warn);
+}
+
+.ds-pill-mute {
+    background: var(--ds-surface-sunken);
+    color: var(--ds-ink-muted);
+}
+
+.ds-pill-info {
+    background: var(--ds-info-soft);
+    color: var(--ds-info);
+}
+
+/* ---------- progress bar ---------- */
+
+.ds-bar {
+    height: 14px;
+    border-radius: var(--ds-radius-pill);
+    background: var(--ds-surface-sunken);
+    overflow: hidden;
+}
+
+.ds-bar > i {
+    display: block;
+    height: 100%;
+    background: var(--ds-go);
+    border-radius: inherit;
+    font-style: normal;
+}
+
+/* ---------- numbered steps ---------- */
+
+.ds-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--ds-space-4);
+}
+
+.ds-step {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: var(--ds-space-4);
+    padding: var(--ds-space-4);
+    border: 2px solid var(--ds-border);
+    border-radius: var(--ds-radius-md);
+    background: var(--ds-surface-card);
+}
+
+.ds-step.is-now {
+    border-color: var(--ds-brand);
+}
+
+.ds-step.is-done {
+    border-color: transparent;
+    background: var(--ds-go-soft);
+}
+
+.ds-step.is-locked {
+    opacity: .55;
+}
+
+.ds-step.is-locked .ds-btn {
+    pointer-events: none;
+}
+
+.ds-step.is-done .ds-step-body,
+.ds-step.is-done .ds-acts {
+    display: none;
+}
+
+.ds-step.is-done .ds-step-title::after {
+    content: " — xong";
+    font-weight: 600;
+    color: var(--ds-go);
+}
+
+.ds-step-num {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 800;
+    background: var(--ds-surface-sunken);
+    color: var(--ds-ink-muted);
+}
+
+.ds-step.is-now .ds-step-num {
+    background: var(--ds-brand);
+    color: var(--ds-on-brand);
+}
+
+.ds-step.is-done .ds-step-num {
+    background: var(--ds-go);
+    color: var(--ds-on-go);
+}
+
+.ds-step-num svg {
+    width: 22px;
+    height: 22px;
+}
+
+.ds-step-body p {
+    margin: 4px 0 var(--ds-space-3);
+    color: var(--ds-ink-muted);
+}
+
+.ds-acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ds-space-2);
+}
+
+/* ---------- info / help note ---------- */
+
+.ds-note {
+    display: flex;
+    gap: var(--ds-space-4);
+    align-items: center;
+    padding: var(--ds-space-4);
+    border-radius: var(--ds-radius-md);
+    background: var(--ds-info-soft);
+}
+
+.ds-note .ds-note-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.ds-help {
+    display: flex;
+    gap: var(--ds-space-4);
+    align-items: center;
+    padding: var(--ds-space-4);
+    border-radius: var(--ds-radius-md);
+    background: var(--ds-warn-soft);
+}
+
+.ds-help .ds-help-body {
+    flex: 1;
+    min-width: 0;
+}
+
+/* ---------- list / item rows (replaces multi-column tables) ---------- */
+
+.ds-list {
+    display: grid;
+}
+
+.ds-item {
+    display: flex;
+    align-items: center;
+    gap: var(--ds-space-3);
+    padding: 14px 0;
+    border-top: 1px solid var(--ds-border);
+}
+
+.ds-item:first-child {
+    border-top: 0;
+}
+
+.ds-item-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--ds-radius-md);
+    background: var(--ds-surface-sunken);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    color: var(--ds-ink-muted);
+}
+
+.ds-item-text {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    gap: 2px;
+}
+
+.ds-item-text b,
+.ds-item-text strong {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.ds-item-end {
+    text-align: right;
+    display: grid;
+    gap: 4px;
+    justify-items: end;
+    flex: none;
+}
+
+/* ---------- chips (toggle filters) ---------- */
+
+.ds-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ds-space-2);
+}
+
+.ds-chip {
+    min-height: 40px;
+    padding: 0 16px;
+    border-radius: var(--ds-radius-pill);
+    border: 1px solid var(--ds-border-strong);
+    background: var(--ds-surface-card);
+    color: var(--ds-ink);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.ds-chip[aria-pressed="true"] {
+    background: var(--ds-ink);
+    color: var(--ds-surface-card);
+    border-color: var(--ds-ink);
+}
+
+/* ---------- accordion (details/summary) ---------- */
+
+.gopass-portal details.ds-acc {
+    border: 1px solid var(--ds-border);
+    border-radius: var(--ds-radius-md);
+    background: var(--ds-surface-card);
+}
+
+.gopass-portal details.ds-acc + details.ds-acc {
+    margin-top: var(--ds-space-2);
+}
+
+.gopass-portal details.ds-acc > summary {
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+    gap: var(--ds-space-3);
+    padding: 12px 16px;
+    cursor: pointer;
+    font-weight: 600;
+    list-style: none;
+}
+
+.gopass-portal details.ds-acc > summary::-webkit-details-marker {
+    display: none;
+}
+
+.gopass-portal details.ds-acc > summary::after {
+    content: "";
+    margin-left: auto;
+    width: 9px;
+    height: 9px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg) translateY(-3px);
+    flex: none;
+}
+
+.gopass-portal details.ds-acc[open] > summary::after {
+    transform: rotate(-135deg) translateY(-3px);
+}
+
+.gopass-portal details.ds-acc .ds-acc-body {
+    padding: 0 16px 16px;
+}
+
+/* ---------- form fields ---------- */
+
+.ds-field {
+    display: flex;
+    gap: var(--ds-space-2);
+}
+
+.ds-field input,
+.ds-field textarea {
+    flex: 1;
+    min-width: 0;
+    min-height: var(--ds-tap-min);
+    padding: 0 12px;
+    border: 1px solid var(--ds-border-strong);
+    border-radius: var(--ds-radius-sm);
+    background: var(--ds-surface-sunken);
+    color: var(--ds-ink);
+    font: inherit;
+    font-size: 14px;
+}
+
+.gopass-portal textarea {
+    width: 100%;
+    min-height: 110px;
+    padding: 12px;
+    border: 1px solid var(--ds-border-strong);
+    border-radius: var(--ds-radius-sm);
+    background: var(--ds-surface-card);
+    color: var(--ds-ink);
+    resize: vertical;
+    font: inherit;
+}
+
+/* ---------- avatar ---------- */
+
+.ds-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--ds-info-soft);
+    color: var(--ds-info);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    flex: none;
+}
+
+/* ---------- layout: sidebar nav reduced to 5 items ---------- */
+
+.gopass-portal .gopass-sidebar,
+.gopass-portal .gopass-topbar,
+.gopass-portal .gopass-content {
+    background: var(--ds-surface-page);
+}
+
+.gopass-portal .gopass-main {
+    background: var(--ds-surface-page);
+}
+
+/* gopass.css has a hard-coded "clean light theme" block that forces
+   .gopass-main/.gopass-content/.gopass-topbar to pure white with !important
+   (so older pages keep their flat white look). Reclaim the slightly-tinted
+   page background for the portal redesign specifically, so cards (which
+   stay white) read as raised above the page. */
+body.gopass-portal[data-bs-theme="light"] .gopass-main,
+body.gopass-portal:not([data-bs-theme="dark"]) .gopass-main,
+body.gopass-portal[data-bs-theme="light"] .gopass-content,
+body.gopass-portal:not([data-bs-theme="dark"]) .gopass-content,
+body.gopass-portal[data-bs-theme="light"] .gopass-topbar,
+body.gopass-portal:not([data-bs-theme="dark"]) .gopass-topbar {
+    background: var(--ds-surface-page) !important;
+    color: var(--ds-ink) !important;
+}
+
+/* ---------- mobile bottom tab bar ---------- */
+
+.ds-bottom-nav {
+    display: none;
+}
+
+@media (max-width: 767.98px) {
+    .ds-bottom-nav {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 1030;
+        background: var(--ds-surface-card);
+        border-top: 1px solid var(--ds-border);
+        padding: 4px 2px calc(8px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .ds-bottom-nav a {
+        display: grid;
+        justify-items: center;
+        align-content: center;
+        gap: 2px;
+        min-height: 54px;
+        border-radius: 12px;
+        font-size: 11px;
+        line-height: 14px;
+        font-weight: 600;
+        color: var(--ds-ink-muted);
+        text-decoration: none;
+        padding: 6px 2px;
+    }
+
+    .ds-bottom-nav a i {
+        font-size: 1.3rem;
+        line-height: 1;
+    }
+
+    .ds-bottom-nav a.active {
+        color: var(--ds-brand);
+        background: var(--ds-brand-soft);
+    }
+
+    /* Leave room so content isn't hidden behind the fixed bottom bar. */
+    .gopass-portal .gopass-main {
+        padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* The old hamburger sidebar is replaced by the bottom bar on mobile. */
+    .gopass-portal .gopass-sidebar-toggle {
+        display: none;
+    }
+
+    /* The floating Zalo button covers the bottom bar + content on mobile;
+       Zalo lives in the Hỗ trợ tab instead (see UserPortal README).
+       gopass.css marks it "display: inline-flex !important", so matching
+       importance is required here too. */
+    body.gopass-portal .gopass-zalo-fab {
+        display: none !important;
+    }
+}
+
+@media (min-width: 420px) {
+    .ds-step .ds-acts .ds-btn,
+    .ds-help .ds-btn {
+        flex: 0 0 auto;
+    }
+}

@@ -268,6 +268,14 @@
 {include file='live_chat.tpl'}
 {include file='telemetry.tpl'}
 
+<nav class="ds-bottom-nav" aria-label="Menu chính">
+    <a class="gopass-nav-link" href="/user"><i class="ti ti-home"></i>Trang chủ</a>
+    <a class="gopass-nav-link" href="/user/product"><i class="ti ti-shopping-cart"></i>Mua gói</a>
+    <a class="gopass-nav-link" href="/user/history"><i class="ti ti-receipt"></i>Lịch sử</a>
+    <a class="gopass-nav-link" href="/user/help"><i class="ti ti-lifebuoy"></i>Hỗ trợ</a>
+    <a class="gopass-nav-link" href="/user/account"><i class="ti ti-user"></i>Tài khoản</a>
+</nav>
+
 <!-- Zalo floating button -->
 <a href="https://zalo.me/0796969444" target="_blank" rel="noopener noreferrer"
    class="gopass-zalo-fab" aria-label="Chat Zalo 0796969444">
