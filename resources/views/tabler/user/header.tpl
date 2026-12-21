@@ -13,7 +13,7 @@
     <link href="https://{$config['jsdelivr_url']}/npm/@tabler/core@1.0.0-beta20/dist/css/tabler.min.css" rel="stylesheet"/>
     <link href="/assets/css/tabler-icons.min.css?v=3.31.0" rel="stylesheet"/>
     <link href="/assets/css/gopass.css?v=20260903pexels" rel="stylesheet"/>
-    <link href="/assets/css/portal.css?v=1" rel="stylesheet"/>
+    <link href="/assets/css/portal.css?v=2" rel="stylesheet"/>
     <script src="/assets/js/fuck.min.js"></script>
     <script src="https://{$config['jsdelivr_url']}/npm/qrcode_js@latest/qrcode.min.js"></script>
     <script src="https://{$config['jsdelivr_url']}/npm/clipboard@latest/dist/clipboard.min.js"></script>
