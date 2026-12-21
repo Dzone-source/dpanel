@@ -33,6 +33,7 @@ final class ShadowrocketRules extends Base
     {
         $rules = $_ENV['Clash_Group_Config']['rules'] ?? [];
         $lines = [];
+        $seen = [];
 
         foreach ($rules as $rule) {
             $parts = explode(',', (string) $rule);
@@ -54,7 +55,24 @@ final class ShadowrocketRules extends Base
                 continue;
             }
 
-            $lines[] = $type . ',' . $value . ',REJECT';
+            $key = $type . ',' . $value;
+            if (isset($seen[$key])) {
+                continue;
+            }
+            $seen[$key] = true;
+
+            $lines[] = $key . ',REJECT';
+        }
+
+        // Broader general-web ad coverage (not just Google/YouTube) from
+        // ACL4SSR's BanAD.list — see RemoteAdBlockList for source/caveats.
+        foreach (RemoteAdBlockList::fetch() as $fragment) {
+            if (isset($seen[$fragment])) {
+                continue;
+            }
+            $seen[$fragment] = true;
+
+            $lines[] = $fragment . ',REJECT';
         }
 
         if ($lines === []) {
