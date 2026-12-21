@@ -286,11 +286,26 @@
                                         <button class="btn btn-outline-secondary copy" data-clipboard-text="{$UniversalSub}/uri">
                                             URI (VLESS/Hy2/AnyTLS)
                                         </button>
+                                        <button class="btn btn-outline-secondary copy" data-clipboard-text="{$UniversalSub}/shadowrocket">
+                                            Shadowrocket
+                                        </button>
                                     </div>
                                 </div>
-                                
+
+                                <div class="mt-3 p-3 bg-secondary-lt rounded">
+                                    <h5 class="mb-2">Chặn quảng cáo trong Shadowrocket</h5>
+                                    <div class="small text-muted mb-2">
+                                        Sau khi thêm link Shadowrocket ở trên: vào Shadowrocket → tab <strong>Rule</strong> → <strong>Subscribe</strong> → <strong>Add</strong>, dán link dưới đây. Chỉ cần làm 1 lần.
+                                    </div>
+                                    <div class="btn-group btn-group-sm flex-wrap">
+                                        <button class="btn btn-outline-secondary copy" data-clipboard-text="{$UniversalSub}/shadowrocket-rules">
+                                            <i class="ti ti-shield-check"></i> Link chặn quảng cáo
+                                        </button>
+                                    </div>
+                                </div>
+
                                 <div class="mt-3">
-                                    <button class="btn btn-ghost-secondary w-100" type="button" data-bs-toggle="collapse" 
+                                    <button class="btn btn-ghost-secondary w-100" type="button" data-bs-toggle="collapse"
                                             data-bs-target="#connection-info" aria-expanded="false">
                                         <i class="ti ti-info-circle"></i> 
                                         Xem thông tin kết nối

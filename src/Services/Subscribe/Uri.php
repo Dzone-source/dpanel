@@ -36,7 +36,7 @@ final class Uri extends Base
         return $links;
     }
 
-    private function buildVless(string $uuid, string $name, string $server, array $cfg): string
+    public function buildVless(string $uuid, string $name, string $server, array $cfg): string
     {
         $port = NodeConfig::port($cfg);
         $security = NodeConfig::security($cfg);
@@ -82,7 +82,7 @@ final class Uri extends Base
             http_build_query($query) . '#' . rawurlencode($name) . PHP_EOL;
     }
 
-    private function buildHysteria2(string $password, string $name, string $server, array $cfg): string
+    public function buildHysteria2(string $password, string $name, string $server, array $cfg): string
     {
         $port = NodeConfig::port($cfg);
         $host = NodeConfig::host($cfg);
@@ -127,6 +127,35 @@ final class Uri extends Base
 
         return 'anytls://' . rawurlencode($password) . '@' . $server . ':' . $port .
             $qs . '#' . rawurlencode($name) . PHP_EOL;
+    }
+
+    /**
+     * TUIC share link (sort=2). Not wired into getContent()'s own switch — that
+     * endpoint's advertised scope is "VLESS/Hy2/AnyTLS" and already has users
+     * depending on its exact output, so this is only called by other formats
+     * (e.g. Shadowrocket) that need TUIC coverage too.
+     */
+    public function buildTuic(string $uuid, string $password, string $name, string $server, array $cfg): string
+    {
+        $port = NodeConfig::port($cfg);
+        $host = NodeConfig::host($cfg);
+        $congestion_control = (string) ($cfg['congestion_control'] ?? 'bbr');
+
+        $query = [
+            'congestion_control' => $congestion_control,
+            'udp_relay_mode' => 'native',
+            'alpn' => 'h3',
+        ];
+
+        if ($host !== '') {
+            $query['sni'] = $host;
+        }
+        if (NodeConfig::allowInsecure($cfg)) {
+            $query['allow_insecure'] = '1';
+        }
+
+        return 'tuic://' . rawurlencode($uuid) . ':' . rawurlencode($password) . '@' . $server . ':' . $port .
+            '?' . http_build_query($query) . '#' . rawurlencode($name) . PHP_EOL;
     }
 
     private function buildTrojan(string $password, string $name, string $server, array $cfg): string

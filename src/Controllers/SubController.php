@@ -40,7 +40,7 @@ final class SubController extends BaseController
         $subtype = isset($args['subtype']) ? (string) $args['subtype'] : '';
         $subtype_list = [
             'json', 'clash', 'sip008', 'singbox', 'v2rayjson', 'sip002', 'ss', 'v2ray', 'trojan',
-            'hiddify', 'general', 'uri',
+            'hiddify', 'general', 'uri', 'shadowrocket', 'shadowrocket-rules',
         ];
 
         if (! $_ENV['Subscribe']) {
@@ -111,7 +111,7 @@ final class SubController extends BaseController
         }
 
         // Hiddify-app / Clash Meta profile headers (URL Scheme wiki).
-        $withProfileHeaders = in_array($subtype, ['clash', 'singbox', 'hiddify', 'general', 'v2ray'], true);
+        $withProfileHeaders = in_array($subtype, ['clash', 'singbox', 'hiddify', 'general', 'v2ray', 'shadowrocket'], true);
 
         if ($withProfileHeaders) {
             $response = $response

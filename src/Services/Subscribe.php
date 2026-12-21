@@ -13,6 +13,8 @@ use App\Services\Subscribe\Json;
 use App\Services\Subscribe\SingBox;
 use App\Services\Subscribe\SIP002;
 use App\Services\Subscribe\SIP008;
+use App\Services\Subscribe\Shadowrocket;
+use App\Services\Subscribe\ShadowrocketRules;
 use App\Services\Subscribe\SS;
 use App\Services\Subscribe\Trojan;
 use App\Services\Subscribe\Uri;
@@ -89,7 +91,7 @@ final class Subscribe
         return self::getClient($type)->getContent($user);
     }
 
-    public static function getClient(string $type): Json|SS|SIP002|V2Ray|Trojan|Clash|SIP008|SingBox|V2RayJson|General|Hiddify|Uri
+    public static function getClient(string $type): Json|SS|SIP002|V2Ray|Trojan|Clash|SIP008|SingBox|V2RayJson|General|Hiddify|Uri|Shadowrocket|ShadowrocketRules
     {
         return match ($type) {
             'ss' => new SS(),
@@ -103,6 +105,8 @@ final class Subscribe
             'general' => new General(),
             'hiddify' => new Hiddify(),
             'uri' => new Uri(),
+            'shadowrocket' => new Shadowrocket(),
+            'shadowrocket-rules' => new ShadowrocketRules(),
             default => new Json(),
         };
     }
