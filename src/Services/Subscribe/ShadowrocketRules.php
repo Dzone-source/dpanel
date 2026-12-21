@@ -13,8 +13,11 @@ use function trim;
 use const PHP_EOL;
 
 /**
- * Ad-block rule subscription for Shadowrocket's own "Rule Subscription"
- * feature (Rule > Subscribe > Add, separate from the proxy subscription).
+ * Ad-block rule subscription for Shadowrocket's "Modules" feature (Config >
+ * Modules > New Module > From URL — not a separate "Rule Subscription" menu,
+ * which this app version doesn't have). Shadowrocket module files need
+ * "#!name=" / "#!desc=" metadata plus the same section-header syntax as a
+ * full .conf, so the rule lines are wrapped in a "[Rule]" section.
  *
  * Derived live from the same curated domain list already used for the
  * "⛔️ Chặn quảng cáo" / "🛑 Chặn" policies in Clash_Group_Config's rules
@@ -28,6 +31,8 @@ final class ShadowrocketRules extends Base
     private const AD_POLICIES = ['⛔️ Chặn quảng cáo', '🛑 Chặn'];
 
     private const PORTABLE_TYPES = ['DOMAIN', 'DOMAIN-SUFFIX', 'DOMAIN-KEYWORD'];
+
+    private const HEADER = "#!name=DPanel - Chặn quảng cáo\n#!desc=Google/YouTube ad domains + ACL4SSR BanAD.list, auto-updated\n\n[Rule]\n";
 
     public function getContent($user): string
     {
@@ -79,6 +84,6 @@ final class ShadowrocketRules extends Base
             return '';
         }
 
-        return implode(PHP_EOL, $lines) . PHP_EOL;
+        return self::HEADER . implode(PHP_EOL, $lines) . PHP_EOL;
     }
 }
