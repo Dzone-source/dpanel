@@ -44,32 +44,46 @@ final class V2Ray extends Base
                 continue;
             }
 
-            $v2rayn_array = [
-                'v' => '2',
-                'ps' => $node_raw->name,
-                'add' => $node_raw->server,
-                'port' => $v2_port,
-                'id' => $user->uuid,
-                'aid' => 0,
-                'net' => $network,
-                'type' => $header_type,
-                'host' => $host,
-                'path' => $path,
-                'tls' => $security === 'reality' ? 'reality' : ($security === 'tls' || $security === 'xtls' ? 'tls' : ''),
-            ];
-
-            if ($security === 'reality') {
-                $reality = NodeConfig::realityClient($node_custom_config);
-                $v2rayn_array['sni'] = $reality['server_name'];
-                $v2rayn_array['fp'] = $reality['fingerprint'];
-                $v2rayn_array['pbk'] = $reality['public_key'];
-                $v2rayn_array['sid'] = $reality['short_id'];
-            }
-
-            $links .= 'vmess://' . base64_encode(json_encode($v2rayn_array)) . PHP_EOL;
+            $links .= $this->buildVmessJson($node_raw, $user, $node_custom_config, $v2_port, $security, $network, $host, $path, $header_type) . PHP_EOL;
         }
 
         return $links;
+    }
+
+    public function buildVmessJson(
+        object $node_raw,
+        object $user,
+        array $cfg,
+        int $port,
+        string $security,
+        string $network,
+        string $host,
+        string $path,
+        string $header_type
+    ): string {
+        $v2rayn_array = [
+            'v' => '2',
+            'ps' => $node_raw->name,
+            'add' => $node_raw->server,
+            'port' => $port,
+            'id' => $user->uuid,
+            'aid' => 0,
+            'net' => $network,
+            'type' => $header_type,
+            'host' => $host,
+            'path' => $path,
+            'tls' => $security === 'reality' ? 'reality' : ($security === 'tls' || $security === 'xtls' ? 'tls' : ''),
+        ];
+
+        if ($security === 'reality') {
+            $reality = NodeConfig::realityClient($cfg);
+            $v2rayn_array['sni'] = $reality['server_name'];
+            $v2rayn_array['fp'] = $reality['fingerprint'];
+            $v2rayn_array['pbk'] = $reality['public_key'];
+            $v2rayn_array['sid'] = $reality['short_id'];
+        }
+
+        return 'vmess://' . base64_encode(json_encode($v2rayn_array));
     }
 
     private function buildVlessUri(
