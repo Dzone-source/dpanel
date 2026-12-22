@@ -94,8 +94,14 @@ final class V2Ray extends Base
         }
 
         if ($host !== '') {
-            $query['host'] = $host;
             $query['sni'] = $host;
+            // "host" is the ws/httpupgrade HTTP Host header — meaningless for
+            // tcp/grpc and, worse, a stray param some clients' parsers choke
+            // on for a reality+tcp link (matches Uri::buildVless, which only
+            // ever sets it for ws/httpupgrade/xhttp).
+            if ($network === 'ws' || $network === 'httpupgrade' || $network === 'xhttp') {
+                $query['host'] = $host;
+            }
         }
 
         if ($path !== '' && $path !== '/') {
@@ -123,6 +129,9 @@ final class V2Ray extends Base
             if ($reality['server_name'] !== '') {
                 $query['sni'] = $reality['server_name'];
             }
+            // Matches Uri::buildVless (sort=12) — some clients' REALITY
+            // parsers expect spx (SpiderX) present even when root.
+            $query['spx'] = '/';
         }
 
         $qs = http_build_query($query);
