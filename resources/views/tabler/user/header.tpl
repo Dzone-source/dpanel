@@ -122,6 +122,12 @@
                 </div>
             </div>
             <div class="d-flex align-items-center gap-1 gap-sm-2 flex-shrink-0">
+                {if $user->is_admin}
+                <a href="/admin" class="btn btn-ghost-secondary btn-sm" title="Quản trị">
+                    <i class="ti ti-settings"></i>
+                    <span class="d-none d-sm-inline ms-1">Quản trị</span>
+                </a>
+                {/if}
                 <button id="gopass-theme-toggle" class="btn btn-ghost-secondary btn-sm"
                         type="button"
                         hx-post="/user/switch_theme_mode"
