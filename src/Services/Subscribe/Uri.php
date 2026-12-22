@@ -62,6 +62,9 @@ final class Uri extends Base
             }
         } elseif ($security === 'reality') {
             $query['sni'] = $host;
+            // Xboard (app/Protocols/General.php) sets both for REALITY —
+            // some clients' URI parsers read "servername", not "sni".
+            $query['servername'] = $host;
             $query['fp'] = NodeConfig::fingerprint($cfg);
             $query['pbk'] = NodeConfig::publicKey($cfg);
             $query['sid'] = NodeConfig::shortId($cfg);

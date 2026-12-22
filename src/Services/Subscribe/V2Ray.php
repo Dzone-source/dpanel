@@ -128,6 +128,9 @@ final class V2Ray extends Base
             $query['fp'] = $reality['fingerprint'];
             if ($reality['server_name'] !== '') {
                 $query['sni'] = $reality['server_name'];
+                // Xboard (app/Protocols/General.php) sets both for REALITY —
+                // some clients' URI parsers read "servername", not "sni".
+                $query['servername'] = $reality['server_name'];
             }
             // Matches Uri::buildVless (sort=12) — some clients' REALITY
             // parsers expect spx (SpiderX) present even when root.
