@@ -49,19 +49,29 @@ final class Shadowrocket extends Base
             $sort = (int) $node_raw->sort;
 
             if ($sort === 11) {
-                $links .= NodeConfig::isVless($cfg)
-                    ? $this->buildVless($user->uuid, $node_raw->name, $node_raw->server, NodeConfig::port($cfg, 443), $cfg) . PHP_EOL
-                    : $v2ray->buildVmessJson(
-                        $node_raw,
-                        $user,
-                        $cfg,
-                        NodeConfig::port($cfg),
-                        NodeConfig::security($cfg),
-                        (string) ($cfg['network'] ?? 'tcp'),
-                        NodeConfig::host($cfg),
-                        NodeConfig::path($cfg, '/'),
-                        (string) ($cfg['header']['type'] ?? 'none')
-                    ) . PHP_EOL;
+                if (NodeConfig::isVless($cfg)) {
+                    $links .= $this->buildVless($user->uuid, $node_raw->name, $node_raw->server, NodeConfig::port($cfg, 443), $cfg) . PHP_EOL;
+                    continue;
+                }
+
+                // Matches V2Ray::getContent()'s own derivation exactly, so the
+                // same node's vmess JSON is byte-identical across /shadowrocket
+                // and /v2ray|/general: only missing "header" entirely falls
+                // back to "none" — present but without a "type" key yields ''.
+                $header = $cfg['header'] ?? ['type' => 'none'];
+                $header_type = (string) ($header['type'] ?? '');
+
+                $links .= $v2ray->buildVmessJson(
+                    $node_raw,
+                    $user,
+                    $cfg,
+                    NodeConfig::port($cfg),
+                    NodeConfig::security($cfg),
+                    (string) ($cfg['network'] ?? 'tcp'),
+                    NodeConfig::host($cfg),
+                    NodeConfig::path($cfg, '/'),
+                    $header_type
+                ) . PHP_EOL;
 
                 continue;
             }

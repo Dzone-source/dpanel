@@ -60,7 +60,7 @@
                         <div class="ds-body ds-muted">Số dư ví</div>
                         <div class="ds-number">{$user->money|format_vnd:0}</div>
                     </div>
-                    <a href="/user/history" class="ds-btn ds-btn-out">
+                    <a href="#" class="ds-btn ds-btn-out" data-bs-toggle="modal" data-bs-target="#topup">
                         <i class="ti ti-plus"></i> Nạp tiền
                     </a>
                 </div>
@@ -209,6 +209,34 @@
                             </div>
                         {/if}
                     </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal modal-blur fade" id="topup" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Nạp tiền vào ví</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <input id="topup_amount" type="number" step="10" class="form-control" placeholder="Nhập số tiền muốn nạp">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn me-auto" data-bs-dismiss="modal">Hủy</button>
+                    <button id="apply-topup" class="btn btn-primary gopass-busy-submit" type="button"
+                            hx-post="/user/order/create" hx-swap="none"
+                            hx-disabled-elt="this"
+                            data-gopass-busy-text="Đang tạo đơn..."
+                            data-gopass-keep-busy="1"
+                            hx-vals='js:{
+                                amount: document.getElementById("topup_amount").value,
+                                type: "topup"
+                            }'>
+                        Nạp tiền
+                    </button>
                 </div>
             </div>
         </div>

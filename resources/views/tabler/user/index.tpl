@@ -133,8 +133,6 @@
                             {if $user->transfer_enable > 0}
                             <div style="min-width:0;flex:0 0 auto;width:100%;max-width:280px">
                                 <div class="ds-number">{$user->unusedTraffic()} <small class="ds-body ds-muted" style="font-weight:600">còn lại</small></div>
-                                {assign var=last_pct value=$user->lastUsedTrafficPercent()}
-                                {assign var=today_pct value=$user->todayUsedTrafficPercent()}
                                 <div class="ds-bar" style="margin:12px 0 8px" role="img" aria-label="Tiến độ lưu lượng còn lại">
                                     <i style="width:{$user->unusedTrafficPercent()}%"></i>
                                 </div>
